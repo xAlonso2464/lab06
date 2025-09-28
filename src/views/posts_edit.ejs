@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Post</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+</head>
+<body class="container" style="margin-top:40px;">
+  <h4>Editar Post</h4>
+  <form action="/posts/<%= post._id %>" method="post">
+    <div class="input-field">
+      <input value="<%= post.title %>" name="title" id="title" type="text" required minlength="5" maxlength="30">
+      <label class="active" for="title">Título</label>
+    </div>
+    <div class="input-field">
+      <textarea name="content" id="content" class="materialize-textarea" required minlength="10"><%= post.content %></textarea>
+      <label class="active" for="content">Contenido</label>
+    </div>
+    <div class="input-field">
+      <input value="<%= post.imageUrl || '' %>" name="imageUrl" id="imageUrl" type="url" placeholder="https://...">
+      <label class="active" for="imageUrl">Imagen (URL)</label>
+    </div>
+    <div class="input-field">
+      <input value="<%= (post.hashtags||[]).join(',') %>" name="hashtags" id="hashtags" type="text">
+      <label class="active" for="hashtags">Hashtags (coma)</label>
+    </div>
+    <button class="btn">Actualizar</button>
+    <a class="btn-flat" href="/posts">Cancelar</a>
+  </form>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

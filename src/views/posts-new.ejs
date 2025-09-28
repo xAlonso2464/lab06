@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Nuevo Post</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="container" style="margin-top:40px;">
+  <h4>Nuevo Post</h4>
+
+  <form action="/posts" method="post">
+    <!-- Selecciona un usuario existente (evita ObjectId inválido) -->
+    <div class="input-field">
+      <select name="userId" id="userId" required>
+        <option value="" disabled selected>Elige un autor</option>
+        <% (users || []).forEach(u => { %>
+          <option value="<%= u._id %>"><%= u.name %> <%= u.lastName %> - <%= u.email %></option>
+        <% }) %>
+      </select>
+      <label for="userId">Autor</label>
+    </div>
+
+    <div class="input-field">
+      <input name="title" id="title" type="text" required minlength="5" maxlength="30">
+      <label for="title">Título</label>
+    </div>
+
+    <div class="input-field">
+      <textarea name="content" id="content" class="materialize-textarea" required minlength="10"></textarea>
+      <label for="content">Contenido</label>
+    </div>
+
+    <div class="input-field">
+      <input name="imageUrl" id="imageUrl" type="url" placeholder="https://...">
+      <label for="imageUrl">Imagen (URL)</label>
+    </div>
+
+    <div class="input-field">
+      <input name="hashtags" id="hashtags" type="text" placeholder="#uno,#dos,#tres">
+      <label for="hashtags">Hashtags (separados por coma)</label>
+    </div>
+
+    <button class="btn"><i class="material-icons left">save</i>Guardar</button>
+    <a class="btn-flat" href="/posts">Cancelar</a>
+  </form>
+
+  <!-- Materialize JS para inicializar el <select> -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      M.FormSelect.init(document.querySelectorAll('select'));
+    });
+  </script>
+</body>
+</html>
